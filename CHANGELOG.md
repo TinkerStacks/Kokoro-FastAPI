@@ -12,6 +12,7 @@ Per-PR attribution and contributor credits are published automatically on the co
 - Docker images and local development run on Python 3.15 (PyTorch 2.14.1)
 - The Blackwell GPU image is now `-cu130` (was `-cu128`) and the arm64 GPU image ships cu130 wheels on CUDA 13.0. Both need an NVIDIA driver with CUDA 13 support (580+)
 - The ROCm image moves to ROCm 7.2.4
+- Python 3.11 or newer is required (3.10 support dropped)
 - `filelock` updated to 4.3.3, fixing the open Dependabot advisories
 
 ### Fixed
