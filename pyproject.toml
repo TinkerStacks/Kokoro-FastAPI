@@ -10,13 +10,14 @@ dependencies = [
     "starlette>=1.3.1",
     "uvicorn==0.54.0",
     "click>=8.0.0",
-    "pydantic==2.10.4",
+    "pydantic>=2.13",
     "pydantic-settings==2.7.0",
     "python-dotenv==1.2.2",
     "sqlalchemy==2.0.27",
     # ML/DL Base
     "numpy>=1.26.0",
-    "scipy==1.14.1",
+    "scipy==1.14.1 ; python_version < '3.11'",
+    "scipy>=1.16.3 ; python_version >= '3.11'",
     # Audio processing
     "soundfile==0.13.0",
     "inno-kokoro==0.3.0",
@@ -28,7 +29,7 @@ dependencies = [
     "tqdm==4.67.1",
     "requests==2.33.0",
     "munch==4.0.0",
-    "tiktoken==0.8.0",
+    "tiktoken==0.14.0",
     "loguru==0.7.3",
     "mutagen>=1.47.0",
     "psutil>=6.1.1",
@@ -50,20 +51,20 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = [
-    "torch==2.8.0+cu126 ; platform_machine == 'x86_64'",
-    "torch==2.8.0+cu129 ; platform_machine == 'aarch64'",
+    "torch==2.14.1+cu126 ; platform_machine == 'x86_64'",
+    "torch==2.14.1+cu130 ; platform_machine == 'aarch64'",
 ]
-# Blackwell / RTX 50-series variant. cu128 wheels carry sm_120 kernels but
+# Blackwell / RTX 50-series variant. cu130 wheels carry sm_120 kernels but
 # drop Maxwell/Pascal, so this is a separate extra rather than the default.
-# See #443. aarch64 already ships cu129 (Blackwell-capable) under both extras.
-gpu-cu128 = [
-    "torch==2.8.0+cu128 ; platform_machine == 'x86_64'",
-    "torch==2.8.0+cu129 ; platform_machine == 'aarch64'",
+# See #443. aarch64 already ships cu130 (Blackwell-capable) under both extras.
+gpu-cu130 = [
+    "torch==2.14.1+cu130 ; platform_machine == 'x86_64'",
+    "torch==2.14.1+cu130 ; platform_machine == 'aarch64'",
 ]
-cpu = ["torch==2.8.0"]
+cpu = ["torch==2.14.1"]
 rocm = [
-    "torch==2.8.0+rocm6.4",
-    "pytorch-triton-rocm>=3.2.0",
+    "torch==2.14.1+rocm7.2",
+    "triton-rocm",
 ]
 test = [
     "pytest==9.0.3",
@@ -88,7 +89,7 @@ conflicts = [
     [
         { extra = "cpu" },
         { extra = "gpu" },
-        { extra = "gpu-cu128" },
+        { extra = "gpu-cu130" },
         { extra = "rocm" },
     ],
 ]
@@ -101,12 +102,12 @@ override-dependencies = [
 torch = [
     { index = "pytorch-cpu", extra = "cpu" },
     { index = "pytorch-cu126", extra = "gpu", marker = "platform_machine == 'x86_64'" },
-    { index = "pytorch-cu129", extra = "gpu", marker = "platform_machine == 'aarch64'" },
-    { index = "pytorch-cu128", extra = "gpu-cu128", marker = "platform_machine == 'x86_64'" },
-    { index = "pytorch-cu129", extra = "gpu-cu128", marker = "platform_machine == 'aarch64'" },
+    { index = "pytorch-cu130", extra = "gpu", marker = "platform_machine == 'aarch64'" },
+    { index = "pytorch-cu130", extra = "gpu-cu130", marker = "platform_machine == 'x86_64'" },
+    { index = "pytorch-cu130", extra = "gpu-cu130", marker = "platform_machine == 'aarch64'" },
     { index = "pytorch-rocm", extra = "rocm" },
 ]
-pytorch-triton-rocm = [
+triton-rocm = [
     { index = "pytorch-rocm", extra = "rocm" },
 ]
 
@@ -121,18 +122,13 @@ url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [[tool.uv.index]]
-name = "pytorch-cu128"
-url = "https://download.pytorch.org/whl/cu128"
-explicit = true
-
-[[tool.uv.index]]
-name = "pytorch-cu129"
-url = "https://download.pytorch.org/whl/cu129"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [[tool.uv.index]]
 name = "pytorch-rocm"
-url = "https://download.pytorch.org/whl/rocm6.4"
+url = "https://download.pytorch.org/whl/rocm7.2"
 explicit = true
 
 [build-system]

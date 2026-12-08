@@ -95,12 +95,12 @@ docker run -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest
 docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest
 ```
 
-<sub><ins>**NVIDIA RTX 50-series / Blackwell**</ins> (ships cu128)</sub>
+<sub><ins>**NVIDIA RTX 50-series / Blackwell**</ins> (ships cu130; needs NVIDIA driver 580+)</sub>
 ```bash
-docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest-cu128
+docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest-cu130
 ```
 
-<sub><ins>**NVIDIA arm64**</ins> (Jetson, GH200; same tag, ships cu129)</sub>
+<sub><ins>**NVIDIA arm64**</ins> (Jetson, GH200; same tag, ships cu130)</sub>
 ```bash
 docker run --gpus all -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-gpu:latest
 ```

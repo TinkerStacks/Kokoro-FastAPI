@@ -89,7 +89,7 @@ jobs:
           - build_target: "gpu"
             platform: "linux/amd64"
             runs_on: "ubuntu-24.04"
-          - build_target: "gpu-cu128"
+          - build_target: "gpu-cu130"
             platform: "linux/amd64"
             runs_on: "ubuntu-24.04"
           - build_target: "cpu"
@@ -162,7 +162,7 @@ jobs:
       REPO: ${{ vars.REPO || 'kokoro-fastapi' }}
     strategy:
       matrix:
-        build_target: ["cpu", "gpu", "gpu-cu128", "rocm"]
+        build_target: ["cpu", "gpu", "gpu-cu130", "rocm"]
     steps:
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -186,7 +186,7 @@ jobs:
           #  - gpu:        :VERSION + :VERSION-cu126 + :latest + :latest-cu126
           #                  (the -cu126 aliases make the wheel variant explicit so
           #                  Maxwell/Pascal users can pin it across future default flips)
-          #  - gpu-cu128:  :VERSION-cu128 + :latest-cu128             (amd64 only)
+          #  - gpu-cu130:  :VERSION-cu130 + :latest-cu130             (amd64 only)
           #  - rocm:       :VERSION + :latest                         (amd64 only)
           #
           # MANIFEST_TAGS / LATEST_TAGS are space-separated lists; all entries point at
@@ -197,26 +197,26 @@ jobs:
           # for multi-arch packages, so the per-arch labels set by bake are not
           # enough on their own.
           case "$TARGET" in
-            gpu-cu128)
+            gpu-cu130)
               PACKAGE="${REPO}-gpu"
-              MANIFEST_TAGS="${VERSION_TAG}-cu128"
-              LATEST_TAGS="latest-cu128"
-              SOURCES=("${REGISTRY}/${OWNER}/${PACKAGE}:${VERSION_TAG}-cu128-amd64")
-              TITLE="Kokoro-FastAPI (GPU, cu128 / Blackwell)"
-              DESCRIPTION="Kokoro TTS served via FastAPI. NVIDIA GPU build with CUDA 12.8 + cu128 torch wheels for RTX 50-series (Blackwell, sm_120). amd64 only."
+              MANIFEST_TAGS="${VERSION_TAG}-cu130"
+              LATEST_TAGS="latest-cu130"
+              SOURCES=("${REGISTRY}/${OWNER}/${PACKAGE}:${VERSION_TAG}-cu130-amd64")
+              TITLE="Kokoro-FastAPI (GPU, cu130 / Blackwell)"
+              DESCRIPTION="Kokoro TTS served via FastAPI. NVIDIA GPU build with CUDA 13.0 + cu130 torch wheels for RTX 50-series (Blackwell, sm_120). amd64 only."
               ;;
             gpu)
               PACKAGE="${REPO}-gpu"
               MANIFEST_TAGS="${VERSION_TAG} ${VERSION_TAG}-cu126"
               LATEST_TAGS="latest latest-cu126"
-              # Per-arch sources carry their wheel variant (cu126 amd64, cu129 arm64);
+              # Per-arch sources carry their wheel variant (cu126 amd64, cu130 arm64);
               # both feed the same multi-arch manifest tags above.
               SOURCES=(
                 "${REGISTRY}/${OWNER}/${PACKAGE}:${VERSION_TAG}-cu126-amd64"
-                "${REGISTRY}/${OWNER}/${PACKAGE}:${VERSION_TAG}-cu129-arm64"
+                "${REGISTRY}/${OWNER}/${PACKAGE}:${VERSION_TAG}-cu130-arm64"
               )
               TITLE="Kokoro-FastAPI (GPU)"
-              DESCRIPTION="Kokoro TTS served via FastAPI. NVIDIA GPU build, multi-arch (CUDA 12.6 + cu126 wheels on amd64, CUDA 12.9 + cu129 wheels on arm64). See the -cu128 tag for Blackwell."
+              DESCRIPTION="Kokoro TTS served via FastAPI. NVIDIA GPU build, multi-arch (CUDA 12.6 + cu126 wheels on amd64, CUDA 13.0 + cu130 wheels on arm64). See the -cu130 tag for Blackwell."
               ;;
             rocm)
               PACKAGE="${REPO}-rocm"
