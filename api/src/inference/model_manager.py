@@ -208,9 +208,9 @@ Model files not found! You need to download the Kokoro V1 model:
         timeout = self._auto_unload_timeout()
         self._idle_unload_task = asyncio.create_task(self._idle_unload_after(timeout))
 
-    async def _idle_unload_after(self, timeout: float) -> None:
+    async def _idle_unload_after(self, delay: float) -> None:
         try:
-            await asyncio.sleep(timeout)
+            await asyncio.sleep(delay)
             async with self._lock:
                 if (
                     not self._auto_unload_enabled()
