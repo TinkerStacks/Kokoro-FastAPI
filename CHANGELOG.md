@@ -9,7 +9,9 @@ Per-PR attribution and contributor credits are published automatically on the co
 - Brazilian Portuguese text normalization for numbers, common currencies, times, and units (#392, #598)
 
 ### Changed
-- Docker images and local development run on Python 3.14 (PyTorch 2.9.1)
+- Docker images and local development run on Python 3.15 (PyTorch 2.14.1)
+- The Blackwell GPU image is now `-cu130` (was `-cu128`) and the arm64 GPU image ships cu130 wheels on CUDA 13.0. Both need an NVIDIA driver with CUDA 13 support (580+)
+- The ROCm image moves to ROCm 7.2.4
 
 ### Fixed
 - A URL that starts with `HTTPS://` or `Https://` is read as "https", not "http"
