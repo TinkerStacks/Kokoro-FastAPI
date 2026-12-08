@@ -38,7 +38,7 @@ dependencies = [
     "transformers>=5.5.0,<6",
     "misaki[en,ja,ko,zh]==0.9.4",
     "pyopenjtalk-plus>=0.4.1 ; sys_platform == 'win32'",
-    "spacy==3.8.5",
+    "spacy==3.8.18",
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
     "inflect>=7.5.0",
     "phonemizer-fork>=3.3.2",
