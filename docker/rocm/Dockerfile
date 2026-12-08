@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM rocm/dev-ubuntu-24.04:6.4.4-complete
+FROM rocm/dev-ubuntu-24.04:7.2.4-complete
 ENV DEBIAN_FRONTEND=noninteractive \
     PHONEMIZER_ESPEAK_PATH=/usr/bin \
     PHONEMIZER_ESPEAK_DATA=/usr/share/espeak-ng-data \
@@ -18,6 +18,7 @@ RUN apt-get update && apt upgrade -y && apt-get install -y --no-install-recommen
     nano \
     g++ \
     zstd \
+    libmecab-dev \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /usr/share/espeak-ng-data \
@@ -48,7 +49,7 @@ ENV PHONEMIZER_ESPEAK_PATH=/usr/bin \
 
 # Install dependencies with GPU extras (using cache mounts)
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv venv --python 3.14 && \
+    uv venv --python 3.15 && \
     uv sync --frozen --extra rocm
 
 # Japanese support requires the UniDic dictionary (~526MB on disk) for fugashi/MeCab.
@@ -60,17 +61,17 @@ RUN if [ "$INCLUDE_JAPANESE" = "true" ]; then \
     fi
 
 # Run kdb files (shape files for MIOpen)
-ENV ROCM_VERSION=6.4.4
+ENV ROCM_VERSION=7.2.4
 COPY --chown=appuser:appuser docker/rocm/kdb_install.sh /tmp/
 RUN /tmp/kdb_install.sh
 
 # Support older GFX Arch
-ENV ROCBLAS_VERSION=6.4.4-1
+ENV ROCBLAS_VERSION=7.2.4-3
 RUN cd /tmp && wget https://archive.archlinux.org/packages/r/rocblas/rocblas-${ROCBLAS_VERSION}-x86_64.pkg.tar.zst -O rocblas.tar.zst \
     && pwd && ls -lah ./ \
     && tar --zstd -xvf rocblas.tar.zst && rm rocblas.tar.zst \
-    && rm -rf /app/.venv/lib/python3.14/site-packages/torch/lib/rocblas/library/ \
-    && mv ./opt/rocm/lib/rocblas/library/ /app/.venv/lib/python3.14/site-packages/torch/lib/rocblas/
+    && rm -rf /app/.venv/lib/python3.15/site-packages/torch/lib/rocblas/library/ \
+    && mv ./opt/rocm/lib/rocblas/library/ /app/.venv/lib/python3.15/site-packages/torch/lib/rocblas/
 
 # download_model.py re-downloads via entrypoint
 COPY --chown=appuser:appuser docker/scripts/download_model.py ./download_model.py

@@ -79,11 +79,11 @@ target "_gpu_base" {
     dockerfile = "docker/gpu/Dockerfile.optimized"
     labels = {
         "org.opencontainers.image.title"       = "Kokoro-FastAPI (GPU)"
-        "org.opencontainers.image.description" = "Kokoro TTS served via FastAPI. NVIDIA GPU build (CUDA 12.6 amd64 / CUDA 12.9 arm64; cu128 tag for Blackwell)."
+        "org.opencontainers.image.description" = "Kokoro TTS served via FastAPI. NVIDIA GPU build (CUDA 12.6 amd64 / CUDA 13.0 arm64; cu130 tag for Blackwell)."
     }
     annotations = [
         "org.opencontainers.image.title=Kokoro-FastAPI (GPU)",
-        "org.opencontainers.image.description=Kokoro TTS served via FastAPI. NVIDIA GPU build (CUDA 12.6 amd64 / CUDA 12.9 arm64; cu128 tag for Blackwell).",
+        "org.opencontainers.image.description=Kokoro TTS served via FastAPI. NVIDIA GPU build (CUDA 12.6 amd64 / CUDA 13.0 arm64; cu130 tag for Blackwell).",
     ]
 }
 
@@ -146,7 +146,7 @@ target "gpu-amd64" {
         CUDA_VERSION = "12.6.3"
     }
     cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-amd64"]
-    # Per-arch tag carries the wheel variant so it parallels gpu-cu128-amd64.
+    # Per-arch tag carries the wheel variant so it parallels gpu-cu130-amd64.
     # The published manifest still resolves to :VERSION / :VERSION-cu126 via release.yml.
     tags = [
         "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-cu126-amd64"
@@ -157,29 +157,28 @@ target "gpu-arm64" {
     inherits = ["_gpu_base"]
     platforms = ["linux/arm64"]
     args = {
-        CUDA_VERSION = "12.9.1"
+        CUDA_VERSION = "13.0.2"
     }
     cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-arm64"]
-    # aarch64 uses cu129 wheels (no cu126 aarch64 wheels exist on pytorch.org).
+    # aarch64 uses cu130 wheels (no cu126 aarch64 wheels exist on pytorch.org).
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-cu129-arm64"
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-cu130-arm64"
     ]
 }
 
-# Blackwell / RTX 50-series variant: cu128 torch wheels (sm_120 kernels).
-# x86_64 only; published as a -cu128 suffixed tag on the existing -gpu package.
-target "gpu-cu128-amd64" {
+# Blackwell / RTX 50-series variant: cu130 torch wheels (sm_120 kernels).
+# x86_64 only; published as a -cu130 suffixed tag on the existing -gpu package.
+target "gpu-cu130-amd64" {
     inherits = ["_gpu_base"]
     platforms = ["linux/amd64"]
     args = {
-        # 12.8.x is the first CUDA toolkit with Blackwell (sm_120) support and is
-        # what the cu128 torch wheels are built against. Keep base + wheel aligned.
-        CUDA_VERSION = "12.8.1"
-        GPU_EXTRA = "gpu-cu128"
+        # CUDA 13.0 base must match the cu130 torch wheels. Needs driver 580+.
+        CUDA_VERSION = "13.0.2"
+        GPU_EXTRA = "gpu-cu130"
     }
-    cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-cu128-amd64"]
+    cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-cu130-amd64"]
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-cu128-amd64"
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-cu130-amd64"
     ]
 }
 
@@ -206,14 +205,14 @@ target "gpu-dev" {
     tags = ["${REGISTRY}/${OWNER}/${REPO}-gpu:dev"]
 }
 
-target "gpu-cu128-dev" {
+target "gpu-cu130-dev" {
     inherits = ["_gpu_base"]
     args = {
-        CUDA_VERSION = "12.8.1"
-        GPU_EXTRA = "gpu-cu128"
+        CUDA_VERSION = "13.0.2"
+        GPU_EXTRA = "gpu-cu130"
     }
-    cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-cu128-amd64"]
-    tags = ["${REGISTRY}/${OWNER}/${REPO}-gpu:dev-cu128"]
+    cache-from = ["type=registry,ref=${REGISTRY}/${OWNER}/${REPO}-cache:gpu-cu130-amd64"]
+    tags = ["${REGISTRY}/${OWNER}/${REPO}-gpu:dev-cu130"]
 }
 
 group "dev" {
@@ -226,7 +225,7 @@ group "cpu-all" {
 }
 
 group "gpu-all" {
-    targets = ["gpu-amd64", "gpu-arm64", "gpu-cu128-amd64"]
+    targets = ["gpu-amd64", "gpu-arm64", "gpu-cu130-amd64"]
 }
 
 group "rocm-all" {
@@ -234,9 +233,9 @@ group "rocm-all" {
 }
 
 group "all" {
-    targets = ["cpu", "gpu-amd64", "gpu-arm64", "gpu-cu128-amd64", "rocm-amd64"]
+    targets = ["cpu", "gpu-amd64", "gpu-arm64", "gpu-cu130-amd64", "rocm-amd64"]
 }
 
 group "individual-platforms" {
-    targets = ["cpu-amd64", "cpu-arm64", "gpu-amd64", "gpu-arm64", "gpu-cu128-amd64", "rocm-amd64"]
+    targets = ["cpu-amd64", "cpu-arm64", "gpu-amd64", "gpu-arm64", "gpu-cu130-amd64", "rocm-amd64"]
 }

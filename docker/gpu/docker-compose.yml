@@ -11,8 +11,8 @@ services:
       # Default builds cu126 wheels, multi-arch (Maxwell through Ada: GTX 9xx, 10xx, 20xx, 30xx, 40xx).
       # Temp fix for NVIDIA Blackwell / RTX 50-series, uncomment:
       # args:
-      #   GPU_EXTRA: gpu-cu128
-      #   CUDA_VERSION: 12.8.1
+      #   GPU_EXTRA: gpu-cu130
+      #   CUDA_VERSION: 13.0.2
     volumes:
       - ../../web:/app/web  # hot reload changes to web player code
     ports:
