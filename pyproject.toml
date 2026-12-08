@@ -94,7 +94,7 @@ conflicts = [
     ],
 ]
 override-dependencies = [
-    "triton>=3.5.1 ; platform_machine == 'aarch64'",
+    "triton>=3.5.1 ; platform_machine == 'aarch64' and python_version < '3.15'",
     "pyopenjtalk ; sys_platform != 'win32'",
 ]
 
