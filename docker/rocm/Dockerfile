@@ -60,8 +60,9 @@ RUN if [ "$INCLUDE_JAPANESE" = "true" ]; then \
         .venv/bin/python -m unidic download; \
     fi
 
-# Run kdb files (shape files for MIOpen)
-ENV ROCM_VERSION=7.2.4
+# Run kdb files (shape files for MIOpen).
+# AMD stopped publishing kdb packages after 7.1.1, so 7.2.x has none.
+ENV ROCM_VERSION=7.1.1
 COPY --chown=appuser:appuser docker/rocm/kdb_install.sh /tmp/
 RUN /tmp/kdb_install.sh
 
